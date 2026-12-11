@@ -2,8 +2,8 @@ package Searching;
 
 public class FindFloor {
     static void main() {
-        int[] array = {1,2,3,5,6,8,9,15,20};
-        int target = 8;
+        int[] array = {2,3,5,6,8,9,15,20};
+        int target = 10;
         int ans = findFloor(array,target);
 
         System.out.println(ans);
@@ -11,9 +11,6 @@ public class FindFloor {
 
     static int findFloor(int[] arr,int tar){
 
-        if(tar==arr[arr.length-1]){
-            return arr[0];
-        }
 
         int start = 0;
         int end = arr.length - 1;
@@ -31,6 +28,11 @@ public class FindFloor {
                 return arr[mid];
             }
         }
+
+        if (end < 0) {
+            return arr[arr.length-1]; // No floor exists
+        }
+
         return arr[end];
     }
 }
