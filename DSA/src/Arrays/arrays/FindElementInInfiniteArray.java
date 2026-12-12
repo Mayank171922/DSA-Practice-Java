@@ -9,13 +9,16 @@ public class FindElementInInfiniteArray {
         System.out.println(ans(array,target));
 
     }
-
+   //USING THIS METHOD WE FIND START AND END RANGE WHERE OUR TARGET IS BECAUSE IN INFINITE ARRAY WE CANNOT DETERMINE END
+   //SO WE START WITH SMALLEST BOX AND INCREASE IT TWICE EVERYTIME UNTIL THE TARGET IS LESS THAN NUMS[END]
     static int ans(int[] nums,int target){
         int start = 0;
         int end = 1;
 
         while(target>nums[end]){
             int temp = end + 1;
+            //double the box size
+            //end = previous end + size of box * 2
             end = end + ((end - start + 1) * 2);
             start = temp;
         }
