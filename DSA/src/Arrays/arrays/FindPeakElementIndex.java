@@ -4,12 +4,12 @@ public class FindPeakElementIndex {
     static void main() {
         int[] array = {0,1,5,20,1,0};
 
-        int ans = findPeakElement(array);
+        int ans = peakIndexInMountainArray(array);
         System.out.println(ans);
 
     }
 
-    public static int findPeakElement(int[] nums) {
+    public static int peakIndexInMountainArray(int[] nums) {
         int start = 0;
         int end = nums.length - 1;
 
